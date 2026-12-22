@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+<script>
+    // Set to store unique coupon codes
+const couponCodes = new Set();
+
+function generateUniqueCouponCode() {
+    let couponCode;
+
+    // Function to generate a coupon code
+    function createCouponCode() {
+        const randomNumber = Math.floor(Math.random() * 1000000); // Generate a random number
+        couponCode = `CO${randomNumber.toString()}`; // Format with leading zeros
+    }
+
+    do {
+        createCouponCode(); // Create a new coupon code
+    } while (couponCodes.has(couponCode)); // Check for uniqueness
+
+    couponCodes.add(couponCode); // Store the unique coupon code
+    return couponCode; // Return the unique coupon code
+}
+
+// Example usage
+const newCouponCode = generateUniqueCouponCode();
+console.log(`Generated unique coupon code: ${newCouponCode}`);
+
+</script>
+</html>
